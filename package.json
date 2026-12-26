@@ -1,0 +1,30 @@
+{
+  "name": "uzenix-discord-presence",
+  "displayName": "Uzenix Discord Presence",
+  "description": "Discord Rich Presence para VS Code",
+  "version": "1.0.8",
+  "publisher": "uzenix",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "main": "./extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "Uzenix Discord Presence",
+      "properties": {
+        "uzenixPresence.repoButton": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mostrar el bot\u00f3n View Repository"
+        }
+      }
+    }
+  }
+}
