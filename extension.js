@@ -3,10 +3,9 @@ const fs = require('fs');
 const path = require('path');
 const { connect } = require('./rpc');
 
-const CLIENT_ID = '810516608442695700'; // app pública "Visual Studio Code" (VSCord)
+const CLIENT_ID = '810516608442695700';
 const ASSETS = 'https://raw.githubusercontent.com/LeonardSSH/vscord/main/assets/icons/';
 const ICONS = { lua: 'lua', js: 'js', ts: 'ts', jsx: 'jsx', tsx: 'ts', html: 'html', css: 'css', json: 'json', py: 'python' };
-// CSS en azul (icono de discord-vscode) en vez del morado
 const CSS_ICON = 'https://raw.githubusercontent.com/iCrawl/discord-vscode/master/assets/icons/css.png';
 const img = name => name === 'css' ? CSS_ICON : `${ASSETS}${name}.png`;
 
@@ -16,7 +15,6 @@ const start = Date.now();
 const config = () => vscode.workspace.getConfiguration('uzenixPresence');
 const fit = text => text.slice(0, 128).padEnd(2, ' ');
 
-// Últimas dos carpetas: "carpeta / subcarpeta"
 function folderLabel(uri) {
   const ws = vscode.workspace.getWorkspaceFolder(uri);
   const dir = path.dirname(uri.fsPath);
@@ -51,7 +49,6 @@ function buildActivity() {
   const name = doc ? path.basename(doc.uri.fsPath) : '';
   if (doc) lastDir = folderLabel(doc.uri);
 
-  // Con un archivo abierto: editando; sin archivo: idling
   if (doc) {
     activity.details = fit(`${lastDir} / ${name}`);
     activity.assets = {
@@ -61,7 +58,7 @@ function buildActivity() {
       small_text: 'Visual Studio Code'
     };
   } else {
-    // Idling: solo la carpeta, teclado y luna
+    // Idling
     activity.details = fit(lastDir || vscode.workspace.name || 'Idling');
     activity.assets = { large_image: img('idle-vscode'), large_text: 'Idling', small_image: img('idle'), small_text: 'Idling' };
   }
@@ -72,7 +69,6 @@ function buildActivity() {
   return activity;
 }
 
-// Discord admite unos 5 cambios cada 20 s: se envía al momento mientras quede hueco
 function update() {
   clearTimeout(timer);
   const now = Date.now();
